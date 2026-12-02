@@ -1,0 +1,749 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DELIPACK - Créer une annonce</title>
+
+<style>
+:root {
+    --background: #0d1422;
+    --surface: #172335;
+    --border: #344357;
+    --blue: #5da8e8;
+    --text: #f5f7fb;
+    --muted: #9cacc1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px;
+}
+
+.app {
+    max-width: 480px;
+    margin: auto;
+    min-height: 100dvh;
+    padding: 18px 16px 110px;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 18px;
+    margin: 0;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    color: var(--text);
+}
+
+.back {
+    border: none;
+    background: none;
+    font-size: 25px;
+    padding: 5px;
+}
+
+.draft {
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: var(--surface);
+    color: var(--blue);
+    padding: 10px 12px;
+    font-weight: 600;
+}
+
+.progress {
+    height: 5px;
+    background: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+    width: 20%;
+    height: 100%;
+    background: var(--blue);
+}
+
+.heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    gap: 8px;
+}
+
+h2 {
+    font-size: 24px;
+    margin: 0;
+}
+
+.step, .subtitle {
+    color: var(--muted);
+}
+
+.subtitle {
+    margin: 6px 0 22px;
+}
+
+.field {
+    margin-bottom: 17px;
+}
+
+label, .field-title {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 12px;
+    color: var(--text);
+    outline: none;
+    font-size: 16px;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--blue);
+}
+
+input::placeholder, textarea::placeholder {
+    color: var(--muted);
+}
+
+select option {
+    background: var(--surface);
+}
+
+.counter {
+    text-align: right;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.quantity-size {
+    display: grid;
+    grid-template-columns: 105px minmax(0, 1fr);
+    gap: 16px;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.quantity button {
+    width: 32px;
+    height: 44px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--blue);
+    font-size: 20px;
+}
+
+.quantity output {
+    flex: 1;
+    text-align: center;
+}
+
+.size-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 8px;
+}
+
+.guide {
+    color: var(--blue);
+    border: none;
+    background: none;
+    font-size: 12px;
+    padding: 4px 0;
+}
+
+.sizes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+}
+
+.size {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 20px;
+    min-height: 44px;
+    font-weight: 600;
+}
+
+.size.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #0d1422;
+}
+
+.size-description {
+    background: var(--surface);
+    border-radius: 9px;
+    padding: 11px;
+    font-size: 13px;
+    color: var(--muted);
+    margin: 12px 0 18px;
+    line-height: 1.5;
+}
+
+.dimensions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) 65px;
+    gap: 7px;
+}
+
+.dimensions input {
+    padding: 10px;
+}
+
+.weight {
+    position: relative;
+}
+
+.weight input {
+    padding-right: 45px;
+}
+
+.weight span {
+    position: absolute;
+    right: 12px;
+    top: 13px;
+    color: var(--muted);
+}
+
+.fragile {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.fragile input {
+    width: 22px;
+    height: 22px;
+    min-height: 22px;
+    accent-color: var(--blue);
+}
+
+.fragile label {
+    margin-bottom: 4px;
+}
+
+small {
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+textarea {
+    min-height: 48px;
+    resize: vertical;
+}
+
+.photo-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.photos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.photo-add {
+    width: 82px;
+    height: 82px;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 13px;
+    margin: 0;
+}
+
+.photo-add span {
+    font-size: 25px;
+}
+
+.preview {
+    width: 82px;
+    height: 82px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.add-object {
+    width: 100%;
+    border: 1px dashed var(--blue);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--blue);
+    min-height: 44px;
+    margin: 16px 0;
+}
+
+.next {
+    width: 100%;
+    min-height: 50px;
+    background: var(--blue);
+    color: #0d1422;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 17px;
+}
+
+nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: #111b2c;
+    border-top: 1px solid var(--border);
+    padding: 10px 4px max(16px, env(safe-area-inset-bottom));
+}
+
+.nav-item {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.nav-icon {
+    display: block;
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.publish {
+    color: var(--blue);
+    font-weight: 700;
+}
+
+.publish .nav-icon {
+    width: 52px;
+    height: 52px;
+    line-height: 48px;
+    margin: -22px auto 5px;
+    background: #347ab8;
+    border: 2px dashed #b6d9f7;
+    border-radius: 50%;
+    color: white;
+    font-size: 36px;
+}
+
+dialog {
+    width: calc(100% - 32px);
+    max-width: 420px;
+    max-height: 85dvh;
+    overflow-y: auto;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+}
+
+dialog::backdrop {
+    background: rgba(0,0,0,.7);
+}
+
+.guide-row {
+    display: flex;
+    gap: 14px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.guide-row strong {
+    min-width: 36px;
+    color: var(--blue);
+}
+
+.close {
+    float: right;
+    background: transparent;
+    border: none;
+    font-size: 24px;
+}
+
+@media (max-width: 360px) {
+    header h1 {
+        font-size: 15px;
+    }
+
+    .quantity-size {
+        grid-template-columns: 1fr;
+    }
+
+    .sizes {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="app">
+
+    <header>
+        <button class="back" onclick="leaveForm()">←</button>
+        <h1>Créer une annonce</h1>
+        <button class="draft" onclick="saveDraft()">
+            ▣ Brouillon
+        </button>
+    </header>
+
+    <div class="progress"><span></span></div>
+
+    <div class="heading">
+        <h2>Détails du colis</h2>
+        <span class="step">Étape 1/5</span>
+    </div>
+
+    <p class="subtitle">Décrivez les objets à envoyer</p>
+
+    <form id="parcelForm">
+
+        <div class="field">
+            <label for="name">Nom de l'objet *</label>
+            <input id="name" name="name" maxlength="70"
+                placeholder="Ex : Canapé 3 places en cuir beige"
+                required>
+            <div class="counter" id="counter">0/70</div>
+        </div>
+
+        <div class="field">
+            <label for="category">Catégorie *</label>
+            <select id="category" name="category" required>
+                <option value="">Choisir une catégorie</option>
+                <option>Mobilier</option>
+                <option>High-Tech & Électronique</option>
+                <option>Électroménager</option>
+                <option>Vêtements et accessoires</option>
+                <option>Sport et loisirs</option>
+                <option>Autre</option>
+            </select>
+        </div>
+
+        <div class="quantity-size">
+
+            <div>
+                <span class="field-title">Quantité</span>
+                <div class="quantity">
+                    <button type="button" onclick="changeQuantity(-1)">−</button>
+                    <output id="quantity">1</output>
+                    <button type="button" onclick="changeQuantity(1)">+</button>
+                </div>
+            </div>
+
+            <div>
+                <div class="size-heading">
+                    <strong>Taille estimée</strong>
+                    <button type="button" class="guide"
+                        onclick="document.getElementById('sizeGuide').showModal()">
+                        ⓘ Guide des tailles
+                    </button>
+                </div>
+
+                <div class="sizes">
+                    <button type="button" class="size" onclick="selectSize('XS')">XS</button>
+                    <button type="button" class="size active" onclick="selectSize('S')">S</button>
+                    <button type="button" class="size" onclick="selectSize('M')">M</button>
+                    <button type="button" class="size" onclick="selectSize('L')">L</button>
+                    <button type="button" class="size" onclick="selectSize('XL')">XL</button>
+                    <button type="button" class="size" onclick="selectSize('XXL')">XXL</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="size-description" id="sizeDescription">
+            S — Petit carton : chaussures, téléphone, jouet.
+        </div>
+
+        <div class="field">
+            <label>Dimensions *</label>
+            <div class="dimensions">
+                <input type="number" name="length" placeholder="L" aria-label="Longueur" min="0.01" step="any" required>
+                <input type="number" name="width" placeholder="l" aria-label="Largeur" min="0.01" step="any" required>
+                <input type="number" name="height" placeholder="H" aria-label="Hauteur" min="0.01" step="any" required>
+                <select name="unit" aria-label="Unité">
+                    <option>cm</option>
+                    <option>mm</option>
+                    <option>m</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="weight">Poids total *</label>
+            <div class="weight">
+                <input id="weight" name="weight" type="number"
+                    placeholder="Ex : 5, 12.5"
+                    min="0.01" step="any" required>
+                <span>kg</span>
+            </div>
+        </div>
+
+        <div class="fragile">
+            <input type="checkbox" id="fragile" name="fragile">
+            <div>
+                <label for="fragile">Objet fragile</label>
+                <small>
+                    +10 % sur le prix conseillé, reversés au chauffeur
+                    pour le soin supplémentaire.
+                </small>
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="notes">Informations complémentaires</label>
+            <textarea id="notes" name="notes" rows="1"
+                placeholder="Ex : ascenseur, code porte..."></textarea>
+        </div>
+
+        <div class="photo-heading">
+            <strong>Photos * (max. 5)</strong>
+            <small>Ajoutez au moins une photo.</small>
+        </div>
+
+        <div class="photos" id="photos">
+            <label class="photo-add" for="photoInput">
+                <span>＋</span>
+                Ajouter
+            </label>
+        </div>
+
+        <input type="file" id="photoInput"
+            accept="image/*" multiple hidden>
+
+        <button type="button" class="add-object"
+            onclick="alert('Ajout d’un autre objet à intégrer dans la version complète.')">
+            ⊕ Ajouter un autre objet
+        </button>
+
+        <button type="submit" class="next">
+            Suivant →
+        </button>
+
+    </form>
+
+</main>
+
+<nav>
+    <div class="nav-item">
+        <span class="nav-icon">⌂</span>Accueil
+    </div>
+    <div class="nav-item">
+        <span class="nav-icon">◇</span>Colis
+    </div>
+    <div class="nav-item publish">
+        <span class="nav-icon">+</span>Publier
+    </div>
+    <div class="nav-item">
+        <span class="nav-icon">☏</span>Messages
+    </div>
+    <div class="nav-item">
+        <span class="nav-icon">◎</span>Compte
+    </div>
+</nav>
+
+<dialog id="sizeGuide">
+    <button class="close"
+        onclick="document.getElementById('sizeGuide').close()">×</button>
+
+    <h2>Guide des tailles</h2>
+    <p class="subtitle">Choisissez la taille adaptée à votre objet.</p>
+
+    <div id="guideContent"></div>
+
+    <button class="next" style="margin-top:20px"
+        onclick="document.getElementById('sizeGuide').close()">
+        Compris
+    </button>
+</dialog>
+
+<script>
+const descriptions = {
+    XS: "Enveloppe / Petit objet : lettre, livre, bijou, clé USB.",
+    S: "Petit carton : chaussures, téléphone, jouet, jeu de société.",
+    M: "Carton moyen : ordinateur portable, caisse de vin, imprimante.",
+    L: "Grand carton : télévision, tableau, vélo pliant, micro-ondes.",
+    XL: "Très grand colis : commode, fauteuil, table basse, lave-linge.",
+    XXL: "Colis volumineux : canapé, armoire, lit, scooter, piano."
+};
+
+let quantity = 1;
+let selectedSize = "S";
+let photoFiles = [];
+
+const form = document.getElementById("parcelForm");
+
+function changeQuantity(value) {
+    quantity = Math.max(1, quantity + value);
+    document.getElementById("quantity").textContent = quantity;
+}
+
+function selectSize(size) {
+    selectedSize = size;
+
+    document.querySelectorAll(".size").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.textContent.trim() === size
+        );
+    });
+
+    document.getElementById("sizeDescription").textContent =
+        size + " — " + descriptions[size];
+}
+
+document.getElementById("guideContent").innerHTML =
+    Object.entries(descriptions).map(([size, description]) =>
+        `<div class="guide-row">
+            <strong>${size}</strong>
+            <span>${description}</span>
+        </div>`
+    ).join("");
+
+document.getElementById("name").addEventListener("input", event => {
+    document.getElementById("counter").textContent =
+        event.target.value.length + "/70";
+});
+
+document.getElementById("photoInput").addEventListener("change", event => {
+    const files = Array.from(event.target.files);
+
+    files.slice(0, 5 - photoFiles.length).forEach(file => {
+        photoFiles.push(file);
+
+        const img = document.createElement("img");
+        img.className = "preview";
+        img.alt = "Photo du colis";
+        img.src = URL.createObjectURL(file);
+
+        document.getElementById("photos").appendChild(img);
+    });
+
+    event.target.value = "";
+});
+
+function saveDraft() {
+    const data = Object.fromEntries(new FormData(form));
+
+    data.quantity = quantity;
+    data.size = selectedSize;
+    data.fragile = document.getElementById("fragile").checked;
+
+    localStorage.setItem("delipackDraft", JSON.stringify(data));
+
+    alert("Brouillon enregistré. Les photos ne sont pas sauvegardées dans cette démonstration.");
+}
+
+function leaveForm() {
+    if (confirm("Enregistrer votre annonce en brouillon avant de quitter ?")) {
+        saveDraft();
+    }
+}
+
+function restoreDraft() {
+    const saved = localStorage.getItem("delipackDraft");
+
+    if (!saved) return;
+
+    const data = JSON.parse(saved);
+
+    Object.entries(data).forEach(([key, value]) => {
+        const field = form.elements.namedItem(key);
+
+        if (field) {
+            if (field.type === "checkbox") {
+                field.checked = value;
+            } else {
+                field.value = value;
+            }
+        }
+    });
+
+    quantity = data.quantity || 1;
+    document.getElementById("quantity").textContent = quantity;
+
+    selectSize(data.size || "S");
+
+    document.getElementById("counter").textContent =
+        document.getElementById("name").value.length + "/70";
+}
+
+form.addEventListener("submit", event => {
+    event.preventDefault();
+
+    if (photoFiles.length === 0) {
+        alert("Veuillez ajouter au moins une photo.");
+        return;
+    }
+
+    alert("Étape 1 terminée !");
+});
+
+restoreDraft();
+</script>
+
+</body>
+</html>
